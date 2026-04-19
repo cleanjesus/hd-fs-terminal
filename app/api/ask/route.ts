@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
-import { search, SearchHit } from "@/lib/humandelta";
+import { hd, type SearchHit } from "@/lib/humandelta";
 
 export const runtime = "nodejs";
 
@@ -39,15 +39,14 @@ export async function POST(req: NextRequest) {
     if (typeof pipedContext === "string" && pipedContext.trim()) {
       context = pipedContext.slice(0, 16_000);
     } else {
-      const hits = await search(question, { limit: 6 });
-      rawHits = hits.results ?? [];
+      rawHits = await hd.search(question, 6);
       context = rawHits
         .map((h, i) => {
           const title = h.page_title ?? "untitled";
           const url = h.source_url ?? "";
           const snippet = (h.text ?? "").replace(/\s+/g, " ").slice(0, 240);
           citations.push({
-            title: h.page_title,
+            title: h.page_title ?? undefined,
             url: h.source_url,
             snippet,
             score: typeof h.score === "number" ? h.score : undefined,
