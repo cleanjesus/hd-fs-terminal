@@ -28,7 +28,12 @@ export async function POST(req: NextRequest) {
     }
 
     let context = "";
-    const citations: Array<{ title?: string; url?: string }> = [];
+    const citations: Array<{
+      title?: string;
+      url?: string;
+      snippet?: string;
+      score?: number;
+    }> = [];
     let rawHits: SearchHit[] = [];
 
     if (typeof pipedContext === "string" && pipedContext.trim()) {
@@ -40,7 +45,13 @@ export async function POST(req: NextRequest) {
         .map((h, i) => {
           const title = h.page_title ?? "untitled";
           const url = h.source_url ?? "";
-          citations.push({ title: h.page_title, url: h.source_url });
+          const snippet = (h.text ?? "").replace(/\s+/g, " ").slice(0, 240);
+          citations.push({
+            title: h.page_title,
+            url: h.source_url,
+            snippet,
+            score: typeof h.score === "number" ? h.score : undefined,
+          });
           const header = url ? `${title} (${url})` : title;
           return `[${i + 1}] ${header}\n${h.text ?? ""}`;
         })

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "hd-fs — a terminal for your knowledge",
+  title: "Fathom — know your company to its depths",
   description:
-    "Shell-style access to any indexed website or document, powered by Human Delta.",
+    "AI onboarding assistant that dives through your company's handbook and surfaces answers with sources you can trust.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="font-mono antialiased">{children}</body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
