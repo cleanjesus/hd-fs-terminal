@@ -1,16 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hd } from "@/lib/humandelta";
+import type { IndexJob } from "humandelta";
 
 export const runtime = "nodejs";
 
-// Serialize an SDK IndexJob into a plain JSON payload for the client.
-// We explicitly list fields instead of spreading, so SDK-internal methods
-// and private fields never leak into the response.
-function toJson(job: { id: string; status: string; name: string; source_type: string }) {
-  const extras = job as unknown as {
-    page_count?: number;
-    error_message?: string | null;
-  };
+// The SDK's IndexJob exposes the core fields; page_count / error_message
+// are present on the wire but not on the public type, so we read them
+// through a narrowed cast.
+type IndexJobExtras = {
+  page_count?: number;
+  error_message?: string | null;
+};
+
+function toJson(job: IndexJob) {
+  const extras = job as unknown as IndexJobExtras;
   return {
     id: job.id,
     status: job.status,

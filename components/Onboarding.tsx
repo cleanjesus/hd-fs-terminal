@@ -199,16 +199,8 @@ export default function Onboarding({ onDone }: Props) {
           </div>
         )}
 
-        <div className="mt-12 pt-6 border-t border-abyss-800 flex items-center justify-between text-xs text-abyss-500">
-          <span>Powered by Human Delta + Gemini · Fathom</span>
-          <button
-            onClick={() =>
-              onDone({ url: "", label: "existing knowledge base" })
-            }
-            className="hover:text-glow-400"
-          >
-            Skip to chat →
-          </button>
+        <div className="mt-12 pt-6 border-t border-abyss-800 text-xs text-abyss-500">
+          Powered by Human Delta + Gemini · Fathom
         </div>
       </div>
     </div>
